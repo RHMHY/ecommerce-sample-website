@@ -1,459 +1,491 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechVault - Premium Tech E-Commerce</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechVault — Premium Tech Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4af37;--crimson:#e94560;--dark:#0a0a1a;--dark2:#12122a;
+  --silver:#e0e0e0;--glow-gold:rgba(212,175,55,0.4);--glow-red:rgba(233,69,96,0.4)
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',sans-serif;background:var(--dark);
+  color:var(--silver);overflow-x:hidden;cursor:none
+}
 
-        :root {
-            --primary: #1a1a2e;
-            --secondary: #16213e;
-            --accent: #e94560;
-            --silver: #e0e0e0;
-            --gold: #d4af37;
-        }
+/* CUSTOM CURSOR */
+#cursor{position:fixed;width:12px;height:12px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,background 0.2s;mix-blend-mode:difference}
+#cursor-ring{position:fixed;width:40px;height:40px;border:1.5px solid var(--gold);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;opacity:0.6}
+body:hover #cursor-ring{opacity:1}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
-            color: var(--silver);
-            overflow-x: hidden;
-        }
+/* PARTICLE CANVAS */
+#particle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
-        /* Header */
-        header {
-            background: rgba(26, 26, 46, 0.95);
-            backdrop-filter: blur(10px);
-            padding: 1.5rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid rgba(233, 69, 96, 0.2);
-        }
+/* HEADER */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:100;
+  padding:1.2rem 2rem;display:flex;justify-content:space-between;align-items:center;
+  background:rgba(10,10,26,0.6);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(212,175,55,0.15);
+  transition:all 0.3s
+}
+header.scrolled{background:rgba(10,10,26,0.95);box-shadow:0 0 40px rgba(212,175,55,0.1)}
+.logo{font-size:1.8rem;font-weight:900;letter-spacing:3px;
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  position:relative}
+.logo::after{content:'VAULT';position:absolute;top:0;left:0;width:100%;
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:0;animation:logoGlitch 4s infinite 2s}
+@keyframes logoGlitch{0%,90%,100%{opacity:0;transform:none}92%{opacity:1;transform:translate(-2px,1px)}94%{opacity:0}96%{opacity:1;transform:translate(2px,-1px)}98%{opacity:0}}
+nav a{color:var(--silver);text-decoration:none;margin-left:2rem;font-weight:500;
+  position:relative;transition:color 0.3s}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:linear-gradient(90deg,var(--gold),var(--crimson));transition:width 0.3s}
+nav a:hover{color:var(--gold)}
+nav a:hover::after{width:100%}
+.cart-btn{background:linear-gradient(135deg,var(--gold),var(--crimson));
+  border:none;color:#000;padding:0.6rem 1.4rem;border-radius:30px;
+  cursor:none;font-weight:700;transition:all 0.3s;margin-left:2rem}
+.cart-btn:hover{transform:scale(1.05);box-shadow:0 0 20px var(--glow-gold)}
 
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;
+  padding:6rem 2rem 4rem;position:relative;z-index:1
+}
+.hero-badge{
+  display:inline-block;background:rgba(212,175,55,0.1);
+  border:1px solid rgba(212,175,55,0.3);color:var(--gold);
+  padding:0.4rem 1.2rem;border-radius:30px;font-size:0.85rem;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:2rem;
+  animation:fadeInDown 0.8s ease both
+}
+.hero h1{
+  font-size:clamp(2.5rem,6vw,5rem);font-weight:900;line-height:1.1;
+  margin-bottom:1.5rem;
+  animation:fadeInUp 0.8s ease 0.2s both
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--gold) 0%,#fff 50%,var(--crimson) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 20px rgba(212,175,55,0.5))
+}
+.hero p{font-size:1.2rem;color:rgba(224,224,224,0.7);max-width:580px;
+  margin-bottom:2.5rem;animation:fadeInUp 0.8s ease 0.4s both}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 0.8s ease 0.6s both}
+.btn-glow{
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  border:none;color:#000;padding:1rem 2.5rem;border-radius:50px;
+  font-size:1rem;font-weight:700;cursor:none;
+  transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;
+  box-shadow:0 0 0 rgba(212,175,55,0)
+}
+.btn-glow:hover{transform:translateY(-4px);box-shadow:0 10px 40px var(--glow-gold),0 0 60px var(--glow-gold)}
+.btn-outline{background:transparent;border:1.5px solid var(--gold);
+  color:var(--gold);padding:1rem 2.5rem;border-radius:50px;
+  font-size:1rem;font-weight:600;cursor:none;transition:all 0.3s}
+.btn-outline:hover{background:rgba(212,175,55,0.1);box-shadow:0 0 30px var(--glow-gold);transform:translateY(-4px)}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:0.5rem;
+  color:rgba(224,224,224,0.4);font-size:0.8rem;letter-spacing:2px;animation:bounce 2s infinite}
+.scroll-line{width:1px;height:50px;background:linear-gradient(180deg,var(--gold),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--gold);
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
+/* STATS BAR */
+.stats-bar{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  max-width:900px;margin:0 auto 6rem;padding:0 2rem;gap:1rem
+}
+.stat{text-align:center;padding:1.5rem;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.15);
+  border-radius:16px;transition:all 0.3s;
+  opacity:0;transform:translateY(30px)}
+.stat.visible{opacity:1;transform:none;transition:all 0.6s ease}
+.stat:hover{border-color:var(--gold);box-shadow:0 0 30px rgba(212,175,55,0.15);transform:translateY(-5px)}
+.stat-num{font-size:2rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:0.8rem;color:rgba(224,224,224,0.5);letter-spacing:1px;margin-top:0.3rem}
 
-        nav {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
+/* PRODUCTS */
+.section{position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:4rem 2rem}
+.section-head{text-align:center;margin-bottom:3rem}
+.section-head h2{font-size:2.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:0.5rem}
+.section-head p{color:rgba(224,224,224,0.5)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
 
-        nav a {
-            color: var(--silver);
-            text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
-        }
+.product-card{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(212,175,55,0.1);border-radius:20px;
+  overflow:hidden;transition:all 0.4s;cursor:none;
+  position:relative;
+  opacity:0;transform:translateY(40px)
+}
+.product-card.visible{opacity:1;transform:none}
+.product-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(212,175,55,0.08),transparent 60%);
+  opacity:0;transition:opacity 0.3s
+}
+.product-card:hover::before{opacity:1}
+.product-card:hover{
+  border-color:rgba(212,175,55,0.5);
+  transform:translateY(-12px) rotateX(2deg);
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 40px rgba(212,175,55,0.1)
+}
+.product-img{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(212,175,55,0.05),rgba(233,69,96,0.05))
+}
+.product-img::after{
+  content:'';position:absolute;top:-100%;left:-100%;
+  width:300%;height:300%;
+  background:linear-gradient(135deg,transparent 40%,rgba(255,255,255,0.05) 50%,transparent 60%);
+  transition:transform 0.6s
+}
+.product-card:hover .product-img::after{transform:translate(30%,30%)}
+.product-body{padding:1.5rem}
+.product-tag{font-size:0.7rem;color:var(--gold);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:0.5rem}
+.product-name{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.5rem}
+.product-desc{font-size:0.85rem;color:rgba(224,224,224,0.5);line-height:1.6;margin-bottom:1rem}
+.product-footer{display:flex;justify-content:space-between;align-items:center}
+.price{font-size:1.4rem;font-weight:900;color:var(--crimson)}
+.add-btn{
+  background:linear-gradient(135deg,var(--gold),var(--crimson));
+  border:none;color:#000;padding:0.6rem 1.2rem;border-radius:25px;
+  font-weight:700;cursor:none;transition:all 0.3s;font-size:0.85rem
+}
+.add-btn:hover{transform:scale(1.1);box-shadow:0 0 20px var(--glow-red)}
 
-        nav a:hover {
-            color: var(--accent);
-        }
+/* MARQUEE BANNER */
+.marquee-wrap{
+  position:relative;z-index:1;
+  overflow:hidden;padding:1.5rem 0;
+  border-top:1px solid rgba(212,175,55,0.1);
+  border-bottom:1px solid rgba(212,175,55,0.1);
+  margin:4rem 0;background:rgba(212,175,55,0.03)
+}
+.marquee-track{display:flex;gap:3rem;animation:marquee 20s linear infinite;white-space:nowrap}
+.marquee-item{color:rgba(212,175,55,0.6);font-size:0.9rem;letter-spacing:3px;text-transform:uppercase;
+  display:flex;align-items:center;gap:1rem}
+.marquee-item::before{content:'✦';color:var(--crimson)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        nav a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent);
-            transition: width 0.3s ease;
-        }
+/* FOOTER */
+footer{
+  position:relative;z-index:1;
+  background:rgba(0,0,0,0.5);
+  border-top:1px solid rgba(212,175,55,0.1);
+  padding:4rem 2rem 2rem
+}
+.footer-grid{max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;margin-bottom:3rem}
+.footer-col h4{color:var(--gold);margin-bottom:1rem;font-size:0.9rem;letter-spacing:2px;text-transform:uppercase}
+.footer-col a,.footer-col p{display:block;color:rgba(224,224,224,0.5);
+  text-decoration:none;margin-bottom:0.6rem;font-size:0.9rem;transition:color 0.3s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{max-width:1200px;margin:0 auto;text-align:center;
+  border-top:1px solid rgba(255,255,255,0.05);padding-top:2rem;
+  color:rgba(224,224,224,0.3);font-size:0.85rem}
+.footer-bottom span{color:var(--crimson)}
 
-        nav a:hover::after {
-            width: 100%;
-        }
+/* ANIMATIONS */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 
-        .cart-icon {
-            font-size: 1.5rem;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .cart-badge {
-            position: absolute;
-            top: -8px;
-            right: -10px;
-            background: var(--accent);
-            color: white;
-            border-radius: 50%;
-            width: 20px;
-            height: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem 2rem;
-            text-align: center;
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: fadeInUp 0.8s ease;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--silver);
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, var(--accent) 0%, #ff6b7a 100%);
-            color: white;
-            border: none;
-            padding: 1rem 2.5rem;
-            font-size: 1rem;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            font-weight: bold;
-            animation: fadeInUp 1.2s ease;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
-        }
-
-        /* Products Section */
-        .products-section {
-            max-width: 1200px;
-            margin: 4rem auto;
-            padding: 0 2rem;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            background: linear-gradient(135deg, var(--gold) 0%, var(--accent) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-        }
-
-        .product-card {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(233, 69, 96, 0.2);
-            border-radius: 15px;
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .product-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .product-card:hover::before {
-            opacity: 1;
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(233, 69, 96, 0.1) 100%);
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-        }
-
-        .product-name {
-            font-size: 1.3rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            color: var(--gold);
-        }
-
-        .product-description {
-            font-size: 0.9rem;
-            color: rgba(224, 224, 224, 0.7);
-            margin-bottom: 1rem;
-            line-height: 1.5;
-        }
-
-        .product-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 1rem;
-        }
-
-        .price {
-            font-size: 1.5rem;
-            color: var(--accent);
-            font-weight: bold;
-        }
-
-        .add-to-cart-btn {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 0.7rem 1.5rem;
-            border-radius: 25px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-weight: bold;
-        }
-
-        .add-to-cart-btn:hover {
-            background: #ff6b7a;
-            transform: scale(1.05);
-        }
-
-        /* Footer */
-        footer {
-            background: rgba(22, 33, 62, 0.8);
-            padding: 3rem 2rem;
-            margin-top: 4rem;
-            border-top: 1px solid rgba(233, 69, 96, 0.2);
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h3 {
-            color: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .footer-section a, .footer-section p {
-            color: rgba(224, 224, 224, 0.7);
-            text-decoration: none;
-            margin-bottom: 0.5rem;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--accent);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            border-top: 1px solid rgba(233, 69, 96, 0.2);
-            padding-top: 2rem;
-            color: rgba(224, 224, 224, 0.5);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            nav {
-                display: none;
-            }
-
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+@media(max-width:768px){
+  nav a{display:none}.stats-bar{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:2.2rem}
+}
+</style>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <div class="header-content">
-            <div class="logo">TechVault</div>
-            <nav>
-                <a href="#home">Home</a>
-                <a href="#products">Products</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-                <div class="cart-icon" onclick="alert('Cart feature - Premium version')">
-                    🛒
-                    <div class="cart-badge">0</div>
-                </div>
-            </nav>
-        </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <h1>Next-Gen Tech Gadgets</h1>
-        <p>Discover premium technology at unbeatable prices</p>
-        <button class="cta-button" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
-    </section>
+<canvas id="particle-canvas"></canvas>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
 
-    <!-- Products Section -->
-    <section class="products-section" id="products">
-        <h2 class="section-title">Featured Products</h2>
-        <div class="products-grid">
-            <div class="product-card">
-                <div class="product-image">📱</div>
-                <div class="product-name">ProPhone 15</div>
-                <p class="product-description">Latest flagship with AI camera and 120Hz display</p>
-                <div class="product-footer">
-                    <span class="price">₹89,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
+<header id="header">
+  <div class="logo">TechVault</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-btn">🛒 Cart (0)</button>
+  </nav>
+</header>
 
-            <div class="product-card">
-                <div class="product-image">⌚</div>
-                <div class="product-name">SmartWatch Pro</div>
-                <p class="product-description">Health tracking with 7-day battery life</p>
-                <div class="product-footer">
-                    <span class="price">₹24,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
+<section class="hero" id="home">
+  <div class="hero-badge">⚡ New Arrivals 2025</div>
+  <h1><span>Next-Gen Tech</span><br>Gadgets Await</h1>
+  <p>Discover premium technology that redefines what's possible. Curated for the future.</p>
+  <div class="hero-btns">
+    <button class="btn-glow" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products</button>
+    <button class="btn-outline">Watch Demo</button>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</section>
 
-            <div class="product-card">
-                <div class="product-image">🎧</div>
-                <div class="product-name">AuraSound Elite</div>
-                <p class="product-description">Wireless earbuds with active noise cancellation</p>
-                <div class="product-footer">
-                    <span class="price">₹14,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
+<div class="stats-bar" id="stats">
+  <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat"><div class="stat-num">1200+</div><div class="stat-label">Products</div></div>
+  <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+</div>
 
-            <div class="product-card">
-                <div class="product-image">💻</div>
-                <div class="product-name">UltraBook Pro</div>
-                <p class="product-description">Lightweight laptop with RTX graphics</p>
-                <div class="product-footer">
-                    <span class="price">₹1,29,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">Free Shipping Above ₹999</div>
+    <div class="marquee-item">Premium Gadgets</div>
+    <div class="marquee-item">24/7 Customer Support</div>
+    <div class="marquee-item">Easy Returns</div>
+    <div class="marquee-item">Secure Payments</div>
+    <div class="marquee-item">Exclusive Deals</div>
+    <div class="marquee-item">Free Shipping Above ₹999</div>
+    <div class="marquee-item">Premium Gadgets</div>
+    <div class="marquee-item">24/7 Customer Support</div>
+    <div class="marquee-item">Easy Returns</div>
+    <div class="marquee-item">Secure Payments</div>
+    <div class="marquee-item">Exclusive Deals</div>
+  </div>
+</div>
 
-            <div class="product-card">
-                <div class="product-image">🎮</div>
-                <div class="product-name">GamePad X</div>
-                <p class="product-description">Professional gaming controller with haptics</p>
-                <div class="product-footer">
-                    <span class="price">₹6,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
+<section class="section" id="products">
+  <div class="section-head">
+    <h2>Featured Products</h2>
+    <p>Handpicked premium tech for the discerning buyer</p>
+  </div>
+  <div class="products-grid" id="products-grid">
+    <div class="product-card">
+      <div class="product-img">📱</div>
+      <div class="product-body">
+        <div class="product-tag">Bestseller</div>
+        <div class="product-name">ProPhone 15 Ultra</div>
+        <div class="product-desc">AI-powered camera system, 120Hz LTPO display, titanium build.</div>
+        <div class="product-footer"><span class="price">₹89,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">⌚</div>
+      <div class="product-body">
+        <div class="product-tag">New Arrival</div>
+        <div class="product-name">SmartWatch Pro X</div>
+        <div class="product-desc">Advanced health sensors, 14-day battery, sapphire display.</div>
+        <div class="product-footer"><span class="price">₹24,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🎧</div>
+      <div class="product-body">
+        <div class="product-tag">Top Rated</div>
+        <div class="product-name">AuraSound Elite</div>
+        <div class="product-desc">Spatial audio, ANC 2.0, 40hr battery life.</div>
+        <div class="product-footer"><span class="price">₹14,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">💻</div>
+      <div class="product-body">
+        <div class="product-tag">Editor's Choice</div>
+        <div class="product-name">UltraBook Pro 16</div>
+        <div class="product-desc">M3 chip, 32GB RAM, stunning Liquid Retina display.</div>
+        <div class="product-footer"><span class="price">₹1,29,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">🎮</div>
+      <div class="product-body">
+        <div class="product-tag">Gaming</div>
+        <div class="product-name">GamePad Nexus</div>
+        <div class="product-desc">Haptic triggers, zero-latency wireless, RGB customizable.</div>
+        <div class="product-footer"><span class="price">₹6,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img">📷</div>
+      <div class="product-body">
+        <div class="product-tag">Pro Series</div>
+        <div class="product-name">ProCamera 8K</div>
+        <div class="product-desc">8K video, 5-axis stabilization, weather sealed body.</div>
+        <div class="product-footer"><span class="price">₹59,999</span><button class="add-btn">Add to Cart</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-            <div class="product-card">
-                <div class="product-image">📷</div>
-                <div class="product-name">ProCamera 4K</div>
-                <p class="product-description">8K video recording with stabilization</p>
-                <div class="product-footer">
-                    <span class="price">₹59,999</span>
-                    <button class="add-to-cart-btn" onclick="alert('Added to cart!')">Add</button>
-                </div>
-            </div>
-        </div>
-    </section>
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>TechVault</h4>
+      <p>Premium tech. Curated for the future.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#">Smartphones</a><a href="#">Wearables</a><a href="#">Audio</a><a href="#">Laptops</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a><a href="#">Shipping</a><a href="#">Returns</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📧 hello@techvault.in</p>
+      <p>📱 1800-TECH-HELP</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 TechVault. Crafted with ❤ by <span>RHM__HY</span></p>
+  </div>
+</footer>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>About TechVault</h3>
-                <p>Your trusted partner for premium tech products and innovations.</p>
-            </div>
-            <div class="footer-section">
-                <h3>Quick Links</h3>
-                <a href="#products">Products</a>
-                <a href="#about">About Us</a>
-                <a href="#deals">Special Deals</a>
-            </div>
-            <div class="footer-section">
-                <h3>Support</h3>
-                <a href="#help">Help Center</a>
-                <a href="#shipping">Shipping Info</a>
-                <a href="#returns">Returns</a>
-            </div>
-            <div class="footer-section">
-                <h3>Connect</h3>
-                <p>📧 support@techvault.com</p>
-                <p>📱 1800-TECH-HELP</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2024 TechVault. All rights reserved. | Crafted by RHM__HY</p>
-        </div>
-    </footer>
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+(function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('button,a,.product-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2)';
+    ring.style.transform='translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor='var(--crimson)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.borderColor='var(--gold)';
+  });
+});
+
+// PARTICLES
+const canvas=document.getElementById('particle-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+resize();window.addEventListener('resize',resize);
+
+class Particle{
+  constructor(){this.reset()}
+  reset(){
+    this.x=Math.random()*W;this.y=Math.random()*H;
+    this.size=Math.random()*1.5+0.3;
+    this.speedX=(Math.random()-0.5)*0.3;
+    this.speedY=-Math.random()*0.4-0.1;
+    this.opacity=Math.random()*0.6+0.1;
+    this.color=Math.random()>0.5?'212,175,55':'233,69,96';
+    this.life=0;this.maxLife=Math.random()*200+100
+  }
+  update(){
+    this.x+=this.speedX;this.y+=this.speedY;this.life++;
+    if(this.life>this.maxLife||this.y<-10)this.reset();
+    // mouse attraction (subtle)
+    const dx=mx-this.x,dy=my-this.y,dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist<150){this.x+=dx*0.003;this.y+=dy*0.003}
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${this.color},${this.opacity})`;
+    ctx.fill();
+  }
+}
+for(let i=0;i<150;i++)particles.push(new Particle());
+// Draw connecting lines between nearby particles
+function drawLines(){
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<80){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(212,175,55,${0.08*(1-d/80)})`;
+        ctx.lineWidth=0.5;
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  drawLines();
+  particles.forEach(p=>{p.update();p.draw()});
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// SCROLL HEADER
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',scrollY>50);
+});
+
+// SCROLL REVEAL
+const reveals=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),i*100);
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.product-card,.stat').forEach(el=>reveals.observe(el));
+
+// PRODUCT CARD 3D TILT
+document.querySelectorAll('.product-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-12px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{card.style.transform=''});
+});
+
+// COUNTER ANIMATION
+function animateCounters(){
+  document.querySelectorAll('.stat-num').forEach(el=>{
+    const text=el.textContent;
+    const num=parseFloat(text.replace(/[^0-9.]/g,''));
+    const suffix=text.replace(/[0-9.]/g,'');
+    let start=0,frames=60;
+    const step=()=>{
+      start++;
+      const val=(num*(start/frames));
+      el.textContent=(Number.isInteger(num)?Math.floor(val):val.toFixed(1))+suffix;
+      if(start<frames)requestAnimationFrame(step);
+    };
+    step();
+  });
+}
+new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){animateCounters();this.disconnect&&this.disconnect();}
+},{threshold:0.5}).observe(document.getElementById('stats'));
+</script>
 </body>
 </html>
